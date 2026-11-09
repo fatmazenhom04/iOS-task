@@ -41,7 +41,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Components/.gitkeep,
-				Models/.gitkeep,
 				Networking/API/.gitkeep,
 				Networking/Services/.gitkeep,
 				Resources/.gitkeep,
