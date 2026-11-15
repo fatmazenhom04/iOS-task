@@ -21,9 +21,10 @@ final class ProductService: ProductServiceProtocol {
 
     func fetchProducts(
         limit: Int,
+        skip: Int,
         completion: @escaping (Result<[Product], AppError>) -> Void
     ) {
-        request(.products(limit: limit), as: ProductsResponse.self) { result in
+        request(.products(limit: limit, skip: skip), as: ProductsResponse.self) { result in
             switch result {
             case .success(let response):
                 if response.products.isEmpty {

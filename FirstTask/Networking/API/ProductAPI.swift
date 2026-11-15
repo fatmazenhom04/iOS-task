@@ -13,7 +13,7 @@ internal import Alamofire
 
 
 enum ProductAPI {
-    case products(limit: Int)
+    case products(limit: Int, skip: Int)
     case productDetails(id: Int)
 }
 
@@ -23,7 +23,7 @@ extension ProductAPI: TargetType {
     
     var path: String {
         switch self {
-        case .products(let limit):
+        case .products(let limit, let skip):
             return APIConstants.Endpoints.products
         case .productDetails(let id):
             return APIConstants.Endpoints.product(id: id)
@@ -36,9 +36,9 @@ extension ProductAPI: TargetType {
     
     var task: Task {
         switch self {
-        case .products(let limit):
+        case .products(let limit,let skip):
                     return .requestParameters(
-                        parameters: ["limit": limit],
+                        parameters: ["limit": limit, "skip":skip],
                         encoding: URLEncoding.queryString
                     )
         case .productDetails:

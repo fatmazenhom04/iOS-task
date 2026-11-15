@@ -10,6 +10,7 @@ import Foundation
 protocol ProductServiceProtocol {
     func fetchProducts(
         limit: Int,
+        skip: Int,
         completion: @escaping (Result<[Product], AppError>) -> Void
     )
 

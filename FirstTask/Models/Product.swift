@@ -28,6 +28,26 @@ struct Product: Codable, Identifiable, Hashable {
         case image = "thumbnail"
     }
     
+    init(
+        id: Int,
+        title: String,
+        price: Double,
+        productDescription: String,
+        category: String,
+        image: String,
+        rating: Double,
+        reviews: [Review] = []
+    ) {
+        self.id = id
+        self.title = title
+        self.price = price
+        self.productDescription = productDescription
+        self.category = category
+        self.image = image
+        self.rating = rating
+        self.reviews = reviews
+    }
+    
     init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             id = try container.decode(Int.self, forKey: .id)
