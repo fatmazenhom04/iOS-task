@@ -26,7 +26,6 @@ struct ProductCard: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-//                .frame(height: 200)
                 .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: 12))
     
