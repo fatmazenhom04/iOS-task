@@ -43,18 +43,26 @@ struct ProductsContent: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     ForEach(viewModel.products) { product in
-                        ProductCard(
-                            product: product,
-                            isFavorite: viewModel.favoriteProductIDs.contains(product.id),
-                            onFavoriteTap: {
-                                viewModel.toggleFavorite(product: product)
-                            }
-                        )
+                        NavigationLink {
+                            ProductDetails(
+                                productID: product.id,
+                                productService: ProductService()
+                            )
+                        } label: {
+                            ProductCard(
+                                product: product,
+                                isFavorite: viewModel.favoriteProductIDs.contains(product.id),
+                                onFavoriteTap: {
+                                    viewModel.toggleFavorite(product: product)
+                                }
+                            )
                             .onAppear {
                                 if product.id == viewModel.products.last?.id {
                                     viewModel.fetchProducts()
                                 }
                             }
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     if viewModel.isLoading {
