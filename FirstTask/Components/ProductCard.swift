@@ -8,7 +8,8 @@ import SwiftUI
 
 struct ProductCard: View {
     let product: Product
-    @State private var isFavorite = false
+    let isFavorite: Bool
+    let onFavoriteTap: () -> Void
     
     var body: some View {
         VStack {
@@ -30,7 +31,7 @@ struct ProductCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
     
                 Button {
-                    isFavorite.toggle()
+                    onFavoriteTap()
                 } label: {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
                         .foregroundStyle(.black)

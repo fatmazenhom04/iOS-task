@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+
 struct ProductList: View {
     
     @StateObject private var viewModel: ProductListViewModel
@@ -21,7 +22,7 @@ struct ProductList: View {
     
     var body: some View {
         GeometryReader { geometry in
-            
+                        
             VStack {
                 Text("New Arrivals").font(.title).frame(maxWidth: .infinity, alignment: .leading).fontWeight(.bold)
                 
@@ -38,23 +39,35 @@ struct ProductList: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .padding(.vertical)
                 
-                ScrollView {
-                    LazyVStack(spacing: 16) {
-                        ForEach(viewModel.products) { product in
-                            ProductCard(product: product)
-                                .onAppear {
-                                    if product.id == viewModel.products.last?.id {
-                                        viewModel.fetchProducts()
+                if #available(iOS 17.0, *) {
+                    ProductsContent(viewModel: viewModel)
+                } else {
+                    ScrollView {
+                        LazyVStack(spacing: 16) {
+                            ForEach(viewModel.products) { product in
+                                ProductCard(
+                                    product: product,
+                                    isFavorite: viewModel.favoriteProductIDs.contains(product.id),
+                                    onFavoriteTap: {
+                                        viewModel.toggleFavorite(product: product)
                                     }
-                                }
-                        }
-                        
-                        if viewModel.isLoading {
-                            ProgressView()
+                                )
+                                    .onAppear {
+                                        if product.id == viewModel.products.last?.id {
+                                            viewModel.fetchProducts()
+                                        }
+                                    }
+                            }
+                            
+                            if viewModel.isLoading {
+                                ProgressView()
+                            }
                         }
                     }
+                    .scrollIndicators(.hidden)
                 }
-                .scrollIndicators(.hidden)
+                
+                
                 
             }
             .frame(width: geometry.size.width * 0.85)
