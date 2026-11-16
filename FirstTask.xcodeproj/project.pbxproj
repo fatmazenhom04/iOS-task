@@ -40,12 +40,8 @@
 		106F47F630A235AD009F7D7E /* Exceptions for "FirstTask" folder in "FirstTask" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Components/.gitkeep,
-				Networking/API/.gitkeep,
-				Networking/Services/.gitkeep,
 				Resources/.gitkeep,
 				Utilities/.gitkeep,
-				ViewModels/.gitkeep,
 			);
 			target = 106F47AB30A22E6A009F7D7E /* FirstTask */;
 		};
