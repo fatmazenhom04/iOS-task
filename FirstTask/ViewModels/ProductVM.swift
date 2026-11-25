@@ -10,9 +10,10 @@ internal import Combine
 
 class ProductViewModel: ObservableObject {
 
-    @Published var product: Product?
+        @Published var product: Product?
         @Published var isLoading = false
         @Published var errorMessage: String?
+        @Published var quantity: Int = 1
 
         private let productService: ProductServiceProtocol
         private let productID: Int

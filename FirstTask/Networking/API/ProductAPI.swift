@@ -23,7 +23,7 @@ extension ProductAPI: TargetType {
     
     var path: String {
         switch self {
-        case .products(let limit, let skip):
+        case .products(let _, let skip):
             return APIConstants.Endpoints.products
         case .productDetails(let id):
             return APIConstants.Endpoints.product(id: id)
