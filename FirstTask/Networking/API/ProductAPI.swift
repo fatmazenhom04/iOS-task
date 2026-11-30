@@ -15,6 +15,7 @@ internal import Alamofire
 enum ProductAPI {
     case products(limit: Int, skip: Int)
     case productDetails(id: Int)
+    case search(query: String)
 }
 
 extension ProductAPI: TargetType {
@@ -23,10 +24,12 @@ extension ProductAPI: TargetType {
     
     var path: String {
         switch self {
-        case .products(let _, let skip):
+        case .products:
             return APIConstants.Endpoints.products
         case .productDetails(let id):
             return APIConstants.Endpoints.product(id: id)
+        case .search:
+            return APIConstants.Endpoints.search
         }
     }
     
@@ -43,6 +46,11 @@ extension ProductAPI: TargetType {
                     )
         case .productDetails:
             return .requestPlain
+        case .search(let query):
+            return .requestParameters(
+                parameters: ["q": query],
+                encoding: URLEncoding.queryString
+            )
         }
     }
     

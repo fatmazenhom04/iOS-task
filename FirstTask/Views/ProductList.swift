@@ -32,7 +32,7 @@ struct ProductList: View {
                         Image(systemName: "magnifyingglass")
                             .foregroundStyle(.secondary)
                         
-                        TextField("Search products...", text: .constant(""))
+                        TextField("Search products...", text: $viewModel.query)
                     }
                     .padding(12)
                     .background(Color(.systemGray6))
@@ -45,7 +45,7 @@ struct ProductList: View {
                         ScrollView {
                             LazyVStack(spacing: 16) {
                                 
-                                ForEach(viewModel.products) { product in
+                                ForEach(viewModel.displayedProducts) { product in
                                     
                                     NavigationLink {
                                         ProductDetails(

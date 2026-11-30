@@ -7,7 +7,8 @@
 
 import Foundation
 
-enum AppError: Error, Equatable {
+enum AppError: Error, Equatable,LocalizedError {
+    var errorDescription: String? { message }
     case noConnection
     case server(statusCode: Int)
     case decoding
@@ -23,7 +24,7 @@ enum AppError: Error, Equatable {
         case .decoding:
             return "error decoding response"
         case .emptyResponse:
-            return "no response from server"
+            return "no results"
         case .unknown:
             return "Fatal error"
         }

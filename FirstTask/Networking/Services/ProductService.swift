@@ -41,6 +41,22 @@ final class ProductService: ProductServiceProtocol {
     func fetchProduct(id: Int, completion: @escaping (Result<Product, AppError>) -> Void) {
         request(.productDetails(id: id), as: Product.self, completion: completion)
     }
+    
+    func searchProducts(query: String, completion: @escaping (Result<[Product], AppError>) -> Void) {
+        request(.search(query: query), as: ProductsResponse.self) { result in
+            switch result {
+            case .success(let response):
+                if response.products.isEmpty {
+                    completion(.failure(.emptyResponse))
+                } else {
+                    completion(.success(response.products))
+                }
+            case .failure(let error):
+                completion(.failure(error))
+            }
+        }
+
+    }
 
     private func request<T: Decodable>(
         _ target: ProductAPI,
