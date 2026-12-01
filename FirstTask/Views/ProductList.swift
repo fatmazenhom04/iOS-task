@@ -22,57 +22,68 @@ struct ProductList: View {
     
     var body: some View {
         GeometryReader { geometry in
-                        
-            VStack {
-                Text("New Arrivals").font(.title).frame(maxWidth: .infinity, alignment: .leading).fontWeight(.bold)
-                
-                Text("Discover our latest collection").font(.system(size: 14)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
-                
-                HStack {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.secondary)
+            NavigationStack {
+                VStack {
+                    Text("New Arrivals").font(.title).frame(maxWidth: .infinity, alignment: .leading).fontWeight(.bold)
                     
-                    TextField("Search products...", text: .constant(""))
-                }
-                .padding(12)
-                .background(Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .padding(.vertical)
-                
-                if #available(iOS 17.0, *) {
-                    ProductsContent(viewModel: viewModel)
-                } else {
-                    ScrollView {
-                        LazyVStack(spacing: 16) {
-                            ForEach(viewModel.products) { product in
-                                ProductCard(
-                                    product: product,
-                                    isFavorite: viewModel.favoriteProductIDs.contains(product.id),
-                                    onFavoriteTap: {
-                                        viewModel.toggleFavorite(product: product)
-                                    }
-                                )
-                                    .onAppear {
-                                        if product.id == viewModel.products.last?.id {
-                                            viewModel.fetchProducts()
+                    Text("Discover our latest collection").font(.system(size: 14)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                    
+                    HStack {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.secondary)
+                        
+                        TextField("Search products...", text: $viewModel.query)
+                    }
+                    .padding(12)
+                    .background(Color(.systemGray6))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .padding(.vertical)
+                    
+                    if #available(iOS 17.0, *) {
+                        ProductsContent(viewModel: viewModel)
+                    } else {
+                        ScrollView {
+                            LazyVStack(spacing: 16) {
+                                
+                                ForEach(viewModel.displayedProducts) { product in
+                                    
+                                    NavigationLink {
+                                        ProductDetails(
+                                            productID: product.id,
+                                            productService: ProductService()
+                                        )
+                                    } label: {
+                                        ProductCard(
+                                            product: product,
+                                            isFavorite: viewModel.favoriteProductIDs.contains(product.id),
+                                            onFavoriteTap: {
+                                                viewModel.toggleFavorite(product: product)
+                                            }
+                                        )
+                                        .onAppear {
+                                            if product.id == viewModel.products.last?.id {
+                                                viewModel.fetchProducts()
+                                            }
                                         }
                                     }
-                            }
-                            
-                            if viewModel.isLoading {
-                                ProgressView()
+                                    .buttonStyle(.plain)
+                                }
+                                
+                                
+                                if viewModel.isLoading {
+                                    ProgressView()
+                                }
                             }
                         }
+                        .scrollIndicators(.hidden)
                     }
-                    .scrollIndicators(.hidden)
+                    
+                    
+                    
                 }
-                
-                
-                
-            }
-            .frame(width: geometry.size.width * 0.85)
-            .frame(maxWidth: .infinity)
-        }
+                .frame(width: geometry.size.width * 0.85)
+                .frame(maxWidth: .infinity)
+            }}
         .task {
             viewModel.fetchProducts()
         }

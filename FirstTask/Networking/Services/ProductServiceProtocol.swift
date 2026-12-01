@@ -18,4 +18,9 @@ protocol ProductServiceProtocol {
         id: Int,
         completion: @escaping (Result<Product, AppError>) -> Void
     )
+    
+    func searchProducts(
+        query: String,
+        completion: @escaping (Result<[Product], AppError>) -> Void
+    )
 }
