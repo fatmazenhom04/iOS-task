@@ -42,7 +42,7 @@ struct ProductInfo: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         
         VStack(alignment: .leading, spacing: 8) {
-            Text("Description".uppercased())
+            Text("Description").textCase(.uppercase)
                 .font(.headline)
             
             Text(product.productDescription)

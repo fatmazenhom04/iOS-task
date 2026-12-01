@@ -12,7 +12,7 @@ struct QuantityModifier: View {
     
     var body : some View {
         VStack {
-            Text("Quantity".uppercased())
+            Text("Quantity").textCase(.uppercase)
                 .font(.headline).frame(maxWidth: .infinity, alignment: .leading)
             
             HStack {

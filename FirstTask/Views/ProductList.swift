@@ -7,10 +7,10 @@
 
 import SwiftUI
 
-
 struct ProductList: View {
     
     @StateObject private var viewModel: ProductListViewModel
+    @EnvironmentObject var lang: LanguageManager
     
     init(productService: ProductServiceProtocol) {
         _viewModel = StateObject(
@@ -24,7 +24,14 @@ struct ProductList: View {
         GeometryReader { geometry in
             NavigationStack {
                 VStack {
-                    Text("New Arrivals").font(.title).frame(maxWidth: .infinity, alignment: .leading).fontWeight(.bold)
+                    HStack{
+                        Text("new_arrivals").font(.title).frame(maxWidth: .infinity, alignment: .leading).fontWeight(.bold)
+                        
+                        
+                        Button { lang.toggle() } label: {
+                            Image(systemName: "globe").foregroundStyle(Color(.gray))
+                        }
+                    }
                     
                     Text("Discover our latest collection").font(.system(size: 14)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                     
@@ -32,7 +39,11 @@ struct ProductList: View {
                         Image(systemName: "magnifyingglass")
                             .foregroundStyle(.secondary)
                         
-                        TextField("Search products...", text: $viewModel.query)
+
+                        TextField("Search products...", text: $viewModel.query, axis: .vertical)
+                            .lineLimit(1)
+                            .multilineTextAlignment(.leading)
+                            .id(lang.code)
                     }
                     .padding(12)
                     .background(Color(.systemGray6))
