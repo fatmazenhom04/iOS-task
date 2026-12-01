@@ -21,38 +21,52 @@ final class ProductService: ProductServiceProtocol {
 
     func fetchProducts(
         limit: Int,
-        skip: Int,
-        completion: @escaping (Result<[Product], AppError>) -> Void
-    ) {
-        request(.products(limit: limit, skip: skip), as: ProductsResponse.self) { result in
-            switch result {
-            case .success(let response):
-                if response.products.isEmpty {
-                    completion(.failure(.emptyResponse))
-                } else {
-                    completion(.success(response.products))
+        skip: Int
+    ) async throws -> [Product] {
+        
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<[Product], Error>) in
+            request(.products(limit: limit, skip: skip), as: ProductsResponse.self) { result in
+                switch result {
+                case .success(let response):
+                    if response.products.isEmpty {
+                        continuation.resume(throwing: AppError.emptyResponse)
+                    } else {
+                        continuation.resume(returning: response.products)
+                    }
+                case .failure(let error):
+                    continuation.resume(throwing: error)
                 }
-            case .failure(let error):
-                completion(.failure(error))
             }
         }
     }
     
-    func fetchProduct(id: Int, completion: @escaping (Result<Product, AppError>) -> Void) {
-        request(.productDetails(id: id), as: Product.self, completion: completion)
+    func fetchProduct(id: Int) async throws -> Product {
+            
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Product, Error>) in
+            request(.productDetails(id: id), as: Product.self) { result in
+                switch result {
+                case .success(let response):
+                    continuation.resume(returning: response)
+                case .failure(let error):
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
     }
     
-    func searchProducts(query: String, completion: @escaping (Result<[Product], AppError>) -> Void) {
-        request(.search(query: query), as: ProductsResponse.self) { result in
-            switch result {
-            case .success(let response):
-                if response.products.isEmpty {
-                    completion(.failure(.emptyResponse))
-                } else {
-                    completion(.success(response.products))
+    func searchProducts(query: String) async throws -> [Product] {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<[Product], Error>) in
+            request(.search(query: query), as: ProductsResponse.self) { result in
+                switch result {
+                case .success(let response):
+                    if response.products.isEmpty {
+                        continuation.resume(throwing: AppError.emptyResponse)
+                    } else {
+                        continuation.resume(returning: response.products)
+                    }
+                case .failure(let error):
+                    continuation.resume(throwing: error)
                 }
-            case .failure(let error):
-                completion(.failure(error))
             }
         }
 

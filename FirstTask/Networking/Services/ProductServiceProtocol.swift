@@ -8,19 +8,16 @@
 import Foundation
 
 protocol ProductServiceProtocol {
-    func fetchProducts(
+    func  fetchProducts(
         limit: Int,
-        skip: Int,
-        completion: @escaping (Result<[Product], AppError>) -> Void
-    )
+        skip: Int
+    ) async throws -> [Product]
 
     func fetchProduct(
-        id: Int,
-        completion: @escaping (Result<Product, AppError>) -> Void
-    )
+        id: Int
+    ) async throws -> Product
     
     func searchProducts(
-        query: String,
-        completion: @escaping (Result<[Product], AppError>) -> Void
-    )
+        query: String
+    ) async throws -> [Product]
 }

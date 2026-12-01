@@ -9,40 +9,42 @@ import SwiftUI
 internal import Combine
 
 class ProductViewModel: ObservableObject {
+    
+    private var fetchTask: Task<Void, Never>?
+    
+    @Published var product: Product?
+    @Published var isLoading = false
+    @Published var errorMessage: String?
+    @Published var quantity: Int = 1
 
-        @Published var product: Product?
-        @Published var isLoading = false
-        @Published var errorMessage: String?
-        @Published var quantity: Int = 1
+    private let productService: ProductServiceProtocol
+    private let productID: Int
 
-        private let productService: ProductServiceProtocol
-        private let productID: Int
-
-        init(
-            productID: Int,
-            productService: ProductServiceProtocol
-        ) {
-            self.productID = productID
-            self.productService = productService
-        }
+    init(
+        productID: Int,
+        productService: ProductServiceProtocol
+    ) {
+        self.productID = productID
+        self.productService = productService
+    }
 
     func fetchProductDetails() {
         guard !isLoading else { return }
 
         isLoading = true
         errorMessage = nil
-
-        productService.fetchProduct(
-            id: productID
-        ) { [weak self] result in
-            DispatchQueue.main.async {
-                self?.isLoading = false
-                switch result {
-                case .success(let product):
-                    self?.product = product
-                case .failure(let error):
-                    self?.errorMessage = error.localizedDescription
-                }
+        
+        fetchTask = Task {
+            do {
+                defer {isLoading=false}
+                
+                let productRes = try await productService.fetchProduct(
+                    id: productID
+                )
+                product = productRes
+                
+            } catch {
+                errorMessage = error.localizedDescription
             }
         }
     }

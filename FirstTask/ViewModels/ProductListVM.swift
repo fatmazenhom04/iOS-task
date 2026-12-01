@@ -8,7 +8,11 @@
 import SwiftUI
 internal import Combine
 
+@MainActor
 class ProductListViewModel: ObservableObject {
+    
+    private var fetchTask: Task<Void, Never>?
+    private var searchTask: Task<Void, Never>?
 
     @Published var products: [Product] = []
     @Published var isLoading = false
@@ -66,22 +70,30 @@ class ProductListViewModel: ObservableObject {
     private func searchProducts(_ text: String) {
         isSearchLoading = true
 
-        productService.searchProducts(query: text) { [weak self] result in
-            DispatchQueue.main.async {
-                guard let self = self, self.activeQuery == text else { return } // stale response
+        searchTask = Task {
+            defer { isSearchLoading = false }
+            
+            
+            do {
+                let found = try await productService.searchProducts(query: text)
+                
+                guard activeQuery == text else { return }
 
-                self.isSearchLoading = false
+                self.searchResults = found
+                self.noSearchResults = found.isEmpty
 
-                switch result {
-                case .success(let found):
-                    self.searchResults = found
-                    self.noSearchResults = found.isEmpty
-                case .failure(let error):
-                    self.searchResults = []
-                    self.errorMessage = error.localizedDescription
-                    self.error = error
-                }
             }
+         catch is CancellationError {
+                        // ignore
+                    } catch let err as AppError {
+                        self.searchResults = []
+                        self.errorMessage = err.localizedDescription
+                        self.error = err
+                    } catch {
+                        self.searchResults = []
+                        errorMessage = AppError.unknown.localizedDescription
+                        self.error = AppError.unknown
+                    }
         }
     }
 
@@ -91,28 +103,32 @@ class ProductListViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
         error = nil
+        
+        let currentSkip = skip
+        let currentLimit = pageSize
+        
+        fetchTask = Task {
+            defer { isLoading = false }
+            
+            do {
+                let newProducts = try await productService.fetchProducts(limit:currentLimit,skip:currentSkip)
+                
+                guard activeQuery.isEmpty, !Task.isCancelled else { return }
 
-        productService.fetchProducts(
-            limit: pageSize,
-            skip: skip
-        ) { [weak self] result in
+                self.products.append(contentsOf: newProducts)
+                self.skip += newProducts.count
+                self.hasMoreProducts = newProducts.count == self.pageSize
 
-            DispatchQueue.main.async {
-                guard let self = self else { return }
-
-                self.isLoading = false
-
-                switch result {
-                case .success(let newProducts):
-                    self.products.append(contentsOf: newProducts)
-                    self.skip += newProducts.count
-                    self.hasMoreProducts = newProducts.count == self.pageSize
-
-                case .failure(let error):
-                    self.errorMessage = error.localizedDescription
-                    self.error = error
-                }
             }
+         catch is CancellationError {
+                        // ignore
+                    } catch let err as AppError {
+                        errorMessage = err.localizedDescription
+                        error = err
+                    } catch {
+                        errorMessage = AppError.unknown.localizedDescription
+                        self.error = AppError.unknown
+                    }
         }
     }
     
