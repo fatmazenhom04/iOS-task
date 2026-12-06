@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Kingfisher
 
 struct ProductPage: View {
     let product: Product
@@ -15,17 +16,19 @@ struct ProductPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 
-                AsyncImage(url: URL(string: product.image)) { image in
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxWidth: .infinity)
-                } placeholder: {
-                    ProgressView()
-                }
-                .frame(maxWidth: .infinity)
-                .background(Color(.systemGray5))
-                .ignoresSafeArea(edges: .top)
+                KFImage(URL(string: product.image))
+                    .placeholder {
+                        Image("image")
+                            .resizable()
+                            .scaledToFill()
+                    }
+                    .fade(duration: 0.25)
+                    .cancelOnDisappear(true)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.systemGray5))
+                    .ignoresSafeArea(edges: .top)
                 
                 ProductInfo(product: product)
                     

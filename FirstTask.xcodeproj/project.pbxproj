@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1064804C30C5B63E00DB696F /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 1064804B30C5B63E00DB696F /* Kingfisher */; };
 		106F47F030A234BA009F7D7E /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = 106F47EF30A234BA009F7D7E /* Moya */; };
 		106F47F530A2350C009F7D7E /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 106F47F430A23505009F7D7E /* .gitignore */; };
 /* End PBXBuildFile section */
@@ -59,6 +60,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1064804C30C5B63E00DB696F /* Kingfisher in Frameworks */,
 				106F47F030A234BA009F7D7E /* Moya in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -80,6 +82,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1064804A30C5B63E00DB696F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		106F47A330A22E69009F7D7E = {
 			isa = PBXGroup;
 			children = (
@@ -88,6 +97,7 @@
 				106F47AE30A22E6A009F7D7E /* FirstTask */,
 				106F47BC30A22E6B009F7D7E /* FirstTaskTests */,
 				106F47C630A22E6B009F7D7E /* FirstTaskUITests */,
+				1064804A30C5B63E00DB696F /* Frameworks */,
 				106F47AD30A22E6A009F7D7E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -123,6 +133,7 @@
 			name = FirstTask;
 			packageProductDependencies = (
 				106F47EF30A234BA009F7D7E /* Moya */,
+				1064804B30C5B63E00DB696F /* Kingfisher */,
 			);
 			productName = FirstTask;
 			productReference = 106F47AC30A22E6A009F7D7E /* FirstTask.app */;
@@ -209,6 +220,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				106F47EE30A234BA009F7D7E /* XCRemoteSwiftPackageReference "Moya" */,
+				1064800A30C5B4B000DB696F /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 106F47AD30A22E6A009F7D7E /* Products */;
@@ -594,6 +606,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		1064800A30C5B4B000DB696F /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.17.1;
+			};
+		};
 		106F47EE30A234BA009F7D7E /* XCRemoteSwiftPackageReference "Moya" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Moya/Moya";
@@ -605,6 +625,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		1064804B30C5B63E00DB696F /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1064800A30C5B4B000DB696F /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
 		106F47EF30A234BA009F7D7E /* Moya */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 106F47EE30A234BA009F7D7E /* XCRemoteSwiftPackageReference "Moya" */;

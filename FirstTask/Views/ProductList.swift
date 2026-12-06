@@ -11,12 +11,12 @@ struct ProductList: View {
     
     @StateObject private var viewModel: ProductListViewModel
     @EnvironmentObject var lang: LanguageManager
+    private let productService: ProductServiceProtocol
     
     init(productService: ProductServiceProtocol) {
+        self.productService = productService
         _viewModel = StateObject(
-            wrappedValue: ProductListViewModel(
-                productService: productService
-            )
+            wrappedValue: ProductListViewModel(productService: productService)
         )
     }
     
@@ -51,7 +51,7 @@ struct ProductList: View {
                     .padding(.vertical)
                     
                     if #available(iOS 17.0, *) {
-                        ProductsContent(viewModel: viewModel)
+                        ProductsContent(viewModel: viewModel, productService: productService)
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 16) {
@@ -61,7 +61,7 @@ struct ProductList: View {
                                     NavigationLink {
                                         ProductDetails(
                                             productID: product.id,
-                                            productService: ProductService()
+                                            productService: productService
                                         )
                                     } label: {
                                         ProductCard(
@@ -89,8 +89,6 @@ struct ProductList: View {
                         .scrollIndicators(.hidden)
                     }
                     
-                    
-                    
                 }
                 .frame(width: geometry.size.width * 0.85)
                 .frame(maxWidth: .infinity)
@@ -101,6 +99,6 @@ struct ProductList: View {
     }
 }
 
-#Preview {
-    ProductList(productService: ProductService())
-}
+//#Preview {
+//    ProductList(productService: ProductService())
+//}

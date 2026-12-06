@@ -53,9 +53,9 @@ struct ProductDetails: View {
 }
 
 
-
-#Preview {
-    ProductDetails(
-        productID: 2,
-        productService: ProductService()
-    )}
+//
+//#Preview {
+//    ProductDetails(
+//        productID: 2,
+//        productService: ProductService()
+//    )}

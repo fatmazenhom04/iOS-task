@@ -10,6 +10,7 @@ import SwiftUI
 struct ProductsContent: View {
 
     @ObservedObject var viewModel: ProductListViewModel
+    let productService: ProductServiceProtocol
 
     var body: some View {
         if viewModel.isLoading && viewModel.displayedProducts.isEmpty {
@@ -47,7 +48,7 @@ struct ProductsContent: View {
                         NavigationLink {
                             ProductDetails(
                                 productID: product.id,
-                                productService: ProductService()
+                                productService: productService
                             )
                         } label: {
                             ProductCard(

@@ -5,6 +5,7 @@
 //  Created by Fatma on 15/11/2026.
 //
 import SwiftUI
+import Kingfisher
 
 struct ProductCard: View {
     let product: Product
@@ -15,21 +16,20 @@ struct ProductCard: View {
         VStack {
             ZStack(alignment: .topTrailing) {
                 
-                AsyncImage(url: URL(string: product.image)) { phase in
-                    if let image = phase.image {
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    } else {
+                KFImage(URL(string: product.image))
+                    .placeholder {
                         Image("image")
                             .resizable()
                             .scaledToFill()
                     }
-                }
-                .frame(maxWidth: .infinity)
-                .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-    
+                    .fade(duration: 0.25)
+                    .cancelOnDisappear(true)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                
                 Button {
                     onFavoriteTap()
                 } label: {
