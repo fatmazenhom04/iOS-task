@@ -8,6 +8,7 @@
 import SwiftUI
 internal import Combine
 
+@MainActor
 class ProductViewModel: ObservableObject {
     
     private var fetchTask: Task<Void, Never>?

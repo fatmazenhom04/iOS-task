@@ -54,6 +54,8 @@ class ProductListViewModel: ObservableObject {
     }
     
     private func handleQueryChange(_ text: String) {
+        searchTask?.cancel()
+        
         activeQuery = text
         errorMessage = nil
         noSearchResults = false
@@ -71,7 +73,11 @@ class ProductListViewModel: ObservableObject {
         isSearchLoading = true
 
         searchTask = Task {
-            defer { isSearchLoading = false }
+            defer {
+                if activeQuery == text {
+                    isSearchLoading = false
+                }
+            }
             
             
             do {
