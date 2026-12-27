@@ -1,11 +1,11 @@
 //
-//  Review.swift
+//  ReviewDTO.swift
 //  FirstTask
 //
-//  Created by Fatma on 09/11/2026.
+//  Created by Fatma on 23/12/2026.
 //
 
-struct Review: Codable, Hashable {
+struct ReviewDTO: Decodable {
     let rating: Int
     let comment: String
     let date: String

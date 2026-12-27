@@ -9,6 +9,8 @@ import SwiftUI
 
 struct QuantityModifier: View {
     @Binding var quantity: Int
+    let onIncrement: () -> Void
+    let onDecrement: () -> Void
     
     var body : some View {
         VStack {
@@ -18,9 +20,7 @@ struct QuantityModifier: View {
             HStack {
                 HStack{
                     Button {
-                        if quantity > 1 {
-                            quantity -= 1
-                        }
+                        onDecrement()
                     } label: {
                         Image(systemName: "minus")
                     }
@@ -34,7 +34,7 @@ struct QuantityModifier: View {
                         .padding(8)
                     
                     Button {
-                        quantity += 1
+                        onIncrement()
                     } label: {
                         Image(systemName: "plus")
                     }

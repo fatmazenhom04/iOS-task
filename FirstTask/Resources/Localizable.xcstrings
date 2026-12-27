@@ -11,13 +11,7 @@
         }
       }
     },
-    "%.1f" : {
-
-    },
     "%lld" : {
-
-    },
-    "$%.2f" : {
 
     },
     "Add to Cart" : {
@@ -51,6 +45,9 @@
         }
       }
     },
+    "Key" : {
+      "extractionState" : "manual"
+    },
     "Loading product..." : {
       "localizations" : {
         "ar" : {
@@ -62,6 +59,7 @@
       }
     },
     "Loading products..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -89,6 +87,7 @@
       }
     },
     "No Products" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -99,6 +98,7 @@
       }
     },
     "No products are available right now." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -107,6 +107,9 @@
           }
         }
       }
+    },
+    "No results for \"%@\"" : {
+
     },
     "Quantity" : {
       "extractionState" : "manual",
@@ -119,6 +122,9 @@
         }
       }
     },
+    "Retry" : {
+
+    },
     "Search products..." : {
       "localizations" : {
         "ar" : {
@@ -130,6 +136,7 @@
       }
     },
     "Something went wrong" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -140,6 +147,7 @@
       }
     },
     "Try Again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {

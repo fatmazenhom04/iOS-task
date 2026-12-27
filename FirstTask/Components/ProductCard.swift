@@ -8,7 +8,7 @@ import SwiftUI
 import Kingfisher
 
 struct ProductCard: View {
-    let product: Product
+    let product: ProductPresentable
     let isFavorite: Bool
     let onFavoriteTap: () -> Void
     
@@ -16,7 +16,7 @@ struct ProductCard: View {
         VStack {
             ZStack(alignment: .topTrailing) {
                 
-                KFImage(URL(string: product.image))
+                KFImage(product.imageURL)
                     .placeholder {
                         Image("image")
                             .resizable()
@@ -42,7 +42,7 @@ struct ProductCard: View {
             }
             Text(product.category).font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).textCase(.uppercase)
             Text(product.title).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
-            Text("$\(product.price, specifier: "%.2f")").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+            Text(product.priceText).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
 
         }
     }

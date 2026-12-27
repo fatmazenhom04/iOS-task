@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ProductInfo: View {
-    let product: Product
+    let product: ProductDetailPresentable
     
     var body: some View {
         HStack {
@@ -22,7 +22,7 @@ struct ProductInfo: View {
             Image(systemName: "star.fill")
                 .foregroundStyle(.yellow)
 
-            Text("\(product.rating, specifier: "%.1f")")
+            Text(product.ratingText)
                 .foregroundStyle(.black)
                 .fontWeight(.bold)
             
@@ -36,7 +36,7 @@ struct ProductInfo: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             
         
-        Text("$\(product.price, specifier: "%.2f")")
+        Text(product.priceText)
             .font(.title2)
             .fontWeight(.semibold)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -45,7 +45,7 @@ struct ProductInfo: View {
             Text("Description").textCase(.uppercase)
                 .font(.headline)
             
-            Text(product.productDescription)
+            Text(product.description)
                 .foregroundStyle(.secondary)
         } .padding(.vertical)
     }

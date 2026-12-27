@@ -9,14 +9,17 @@ import SwiftUI
 import Kingfisher
 
 struct ProductPage: View {
-    let product: Product
+    let product: ProductDetailPresentable
     @Binding var quantity: Int
+    let onIncrement: () -> Void
+    let onDecrement: () -> Void
+    
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 
-                KFImage(URL(string: product.image))
+                KFImage(product.imageURL)
                     .placeholder {
                         Image("image")
                             .resizable()
@@ -32,7 +35,7 @@ struct ProductPage: View {
                 
                 ProductInfo(product: product)
                     
-                QuantityModifier(quantity: $quantity)
+                QuantityModifier(quantity: $quantity, onIncrement: onIncrement, onDecrement: onDecrement)
                 
             }.padding()
         }
