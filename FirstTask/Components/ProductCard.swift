@@ -5,9 +5,10 @@
 //  Created by Fatma on 15/11/2026.
 //
 import SwiftUI
+import Kingfisher
 
 struct ProductCard: View {
-    let product: Product
+    let product: ProductPresentable
     let isFavorite: Bool
     let onFavoriteTap: () -> Void
     
@@ -15,21 +16,20 @@ struct ProductCard: View {
         VStack {
             ZStack(alignment: .topTrailing) {
                 
-                AsyncImage(url: URL(string: product.image)) { phase in
-                    if let image = phase.image {
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    } else {
+                KFImage(product.imageURL)
+                    .placeholder {
                         Image("image")
                             .resizable()
                             .scaledToFill()
                     }
-                }
-                .frame(maxWidth: .infinity)
-                .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-    
+                    .fade(duration: 0.25)
+                    .cancelOnDisappear(true)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                
                 Button {
                     onFavoriteTap()
                 } label: {
@@ -42,7 +42,7 @@ struct ProductCard: View {
             }
             Text(product.category).font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).textCase(.uppercase)
             Text(product.title).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
-            Text("$\(product.price, specifier: "%.2f")").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+            Text(product.priceText).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
 
         }
     }

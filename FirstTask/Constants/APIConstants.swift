@@ -15,5 +15,7 @@ enum APIConstants {
         static func product(id: Int) -> String {
                     "\(products)/\(id)"
                 }
+        
+        static let search = "/products/search"
     }
 }
